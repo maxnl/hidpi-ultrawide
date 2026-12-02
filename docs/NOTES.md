@@ -13,7 +13,7 @@ Background, decisions and findings from building this script, for whoever picks 
 | Monitor IDs | vendor 7789 (0x1e6d, "GSM"), product 30815 (0x785f), name "LG ULTRAWIDE" |
 | Result | 2752 × 1152 HiDPI in daily use since November 2026; built-in display unaffected |
 
-That install used the LG-only script in [`history/lg-hidpi.sh`](../history/lg-hidpi.sh). The generic [`hidpi-ultrawide.sh`](../hidpi-ultrawide.sh) writes the same entry format, but it has only been tested with [`tests/mock-test.sh`](../tests/mock-test.sh) so far, not on a real Mac.
+That install used the LG-only script in [`history/lg-hidpi.sh`](../history/lg-hidpi.sh). The generic [`hidpi-ultrawide.sh`](../hidpi-ultrawide.sh) writes the same entry format. Its detection was checked on the same Mac on 2026-12-01: `list` found only the LG, skipped the built-in screen, and read 3440x1440. Its install and uninstall paths are covered by [`tests/mock-test.sh`](../tests/mock-test.sh).
 
 ## Why text looks soft on these monitors
 
@@ -61,6 +61,6 @@ The working format follows [kirakirag/hidpi](https://github.com/kirakirag/hidpi)
 
 ## Open questions
 
-- **Native resolution detection is unverified on real hardware.** The script reads `NativeFormatHorizontalPixels` and `NativeFormatVerticalPixels` from `ioreg`'s `DisplayAttributes`. If a Mac doesn't report them, the script asks the user to type the resolution. Running `bash hidpi-ultrawide.sh list` on a real Mac shows whether they are found.
+- **Native resolution detection** reads `NativeFormatHorizontalPixels` and `NativeFormatVerticalPixels` from `ioreg`'s `DisplayAttributes`. Confirmed on an M3 Max with macOS 27.2.1. Other chips or macOS versions may not report them; in that case the script asks the user to type the resolution.
 - **Two monitors of the same model** share one override file, which is fine. Two different models from the same brand are listed separately.
 - **Intel Macs** are untested and out of scope.
