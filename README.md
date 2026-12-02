@@ -20,7 +20,16 @@ The Mac's built-in screen is never touched. Apple-made displays are skipped, and
 
 ## Install
 
-1. Download `hidpi-ultrawide.sh`, for example to your Downloads folder.
+Quick version: connect the monitor, then run these two lines in Terminal and follow the steps below from step 3.
+
+```
+curl -fsSL https://raw.githubusercontent.com/maxnl/hidpi-ultrawide/main/hidpi-ultrawide.sh -o ~/Downloads/hidpi-ultrawide.sh
+bash ~/Downloads/hidpi-ultrawide.sh
+```
+
+Step by step:
+
+1. Download `hidpi-ultrawide.sh` to your Downloads folder, either with the `curl` line above or from this page.
 2. Connect the monitor, then run this in Terminal:
 
    ```
