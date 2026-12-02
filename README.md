@@ -101,6 +101,11 @@ It also turns on `DisplayResolutionEnabled` in `/Library/Preferences/com.apple.w
 
 If the monitor already had an override file from another tool, the script backs it up to `.bak` and restores it on uninstall.
 
+## More detail
+
+- [`docs/NOTES.md`](docs/NOTES.md): where this was tested, what didn't work and why, other things ruled out, and open questions.
+- [`tests/mock-test.sh`](tests/mock-test.sh): runs the script against faked macOS tools in a temp folder, so you can check changes without touching your system.
+
 ## Credits
 
 The override format and limits come from [kirakirag/hidpi](https://github.com/kirakirag/hidpi). For a GUI with more options, including a resolution slider, see [BetterDisplay](https://github.com/waydabber/BetterDisplay).
